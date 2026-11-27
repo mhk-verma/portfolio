@@ -1,7 +1,54 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 import { Github, ExternalLink, ArrowRight, Code2, Star, Zap } from 'lucide-react';
 import { projectsData } from '../data/projects';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+
+// Magnetic button component
+function MagneticButton({ href, icon: Icon, children }) {
+  const ref = useRef(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const springConfig = { damping: 15, stiffness: 150 };
+  const springX = useSpring(x, springConfig);
+  const springY = useSpring(y, springConfig);
+
+  const handleMouseMove = (e) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const mouseX = e.clientX - centerX;
+    const mouseY = e.clientY - centerY;
+
+    x.set(mouseX * 0.3);
+    y.set(mouseY * 0.3);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.a
+      ref={ref}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ x: springX, y: springY }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      className="flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#CE4DDB] to-[#A59ADB] text-white font-medium"
+    >
+      <Icon size={18} />
+      {children}
+    </motion.a>
+  );
+}
 
 // 3D Card with tilt effect - disabled on mobile for performance
 function ProjectCard3D({ project, index, isFeatured = false }) {
@@ -43,15 +90,17 @@ function ProjectCard3D({ project, index, isFeatured = false }) {
   };
 
   if (isFeatured) {
+    const isEven = index % 2 === 0;
     return (
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: index * 0.2 }}
-        className="group"
+        className="group mb-12"
       >
-        <div className="grid lg:grid-cols-2 gap-6 md:gap-8 items-center">
+        <div className={`grid lg:grid-cols-2 gap-6 md:gap-8 items-center ${isEven ? '' : 'lg:flex-row-reverse'}`}>
+          {/* Browser frame with image */}
           <motion.div
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
@@ -61,20 +110,27 @@ function ProjectCard3D({ project, index, isFeatured = false }) {
               perspective: 1000
             }}
             animate={{
-              rotateX,
-              rotateY
+              rotateX: !isMobile ? rotateX : 0,
+              rotateY: !isMobile ? rotateY : 0
             }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             className="relative rounded-2xl overflow-hidden aspect-video glass cursor-pointer"
           >
+            {/* Browser frame */}
+            <div className="absolute top-0 left-0 right-0 h-8 bg-black/50 flex items-center gap-2 px-4 z-10">
+              <div className="w-3 h-3 rounded-full bg-red-500" />
+              <div className="w-3 h-3 rounded-full bg-yellow-500" />
+              <div className="w-3 h-3 rounded-full bg-green-500" />
+            </div>
+
             <motion.div
               animate={{
-                scale: isHovered ? 1.05 : 1
+                scale: isHovered ? 1.1 : 1
               }}
-              transition={{ duration: 0.3 }}
-              className="relative h-full"
+              transition={{ duration: 0.5 }}
+              className="relative h-full pt-8"
             >
-              <img 
+              <img
                 src={project.image}
                 alt={project.name}
                 className="w-full h-full object-cover"
@@ -90,94 +146,55 @@ function ProjectCard3D({ project, index, isFeatured = false }) {
                   <p className="text-gray-400">Image loading failed</p>
                 </div>
               </div>
-              <motion.div 
+              <motion.div
                 className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"
                 initial={{ opacity: 0.6 }}
                 animate={{ opacity: isHovered ? 0.8 : 0.6 }}
               />
-              <motion.div 
-                className="absolute inset-0 bg-[#CE4DDB]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: isHovered ? 1 : 0 }}
-              >
-                <motion.div
-                  animate={{ 
-                    scale: [1, 1.2, 1],
-                    rotate: [0, 10, -10, 0]
-                  }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <ArrowRight className="text-white w-16 h-16" />
-                </motion.div>
-              </motion.div>
-            </motion.div>
-            
-            {/* Floating badges */}
-            <motion.div
-              className="absolute top-4 right-4 glass px-3 py-1 rounded-full text-xs flex items-center gap-1"
-              animate={{ y: isHovered ? -5 : 0 }}
-            >
-              <Star size={12} className="text-[#A59ADB]" />
-              <span className="text-gray-300">Featured</span>
             </motion.div>
           </motion.div>
 
-          <motion.div 
+          {/* Project info */}
+          <motion.div
+            initial={{ opacity: 0, x: isEven ? -20 : 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.2 + 0.1 }}
             className="space-y-4"
-            animate={{
-              x: isHovered ? 10 : 0
-            }}
-            transition={{ duration: 0.3 }}
           >
-            <motion.h3 
-              className="text-2xl md:text-3xl font-bold text-gradient"
-              animate={{ 
-                textShadow: isHovered ? '0 0 20px rgba(139,0,0,0.5)' : 'none'
-              }}
+            <motion.div
+              className="flex items-center gap-2 mb-2"
+              whileHover={{ x: 5 }}
             >
-              {project.name}
-            </motion.h3>
-            <p className="text-gray-300 text-lg leading-relaxed">
-              {project.description}
-            </p>
+              <Star className="text-[#CE4DDB] w-5 h-5" />
+              <span className="text-[#CE4DDB] text-sm font-semibold">Featured Project</span>
+            </motion.div>
+
+            <h3 className="text-3xl font-bold text-gradient">{project.name}</h3>
+
+            <p className="text-gray-400 leading-relaxed">{project.description}</p>
+
+            {/* Tech stack pills */}
             <div className="flex flex-wrap gap-2">
-              {project.technologies.map((tech, i) => (
+              {project.technologies.map((tech) => (
                 <motion.span
                   key={tech}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
                   whileHover={{ scale: 1.1, y: -2 }}
-                  className="px-4 py-2 glass rounded-full text-sm text-gray-300 cursor-pointer"
+                  className="px-3 py-1 rounded-full bg-[#CE4DDB]/20 text-[#CE4DDB] text-sm border border-[#CE4DDB]/30"
                 >
                   {tech}
                 </motion.span>
               ))}
             </div>
+
+            {/* Magnetic buttons */}
             <div className="flex gap-4 pt-4">
-              <motion.a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="glass px-6 py-3 rounded-full font-medium flex items-center gap-2 hover:bg-[#CE4DDB]/20 transition-all duration-300"
-              >
-                <Github size={20} />
+              <MagneticButton href={project.github} icon={Github}>
                 Code
-              </motion.a>
-              <motion.a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="glass px-6 py-3 rounded-full font-medium flex items-center gap-2 hover:bg-[#CE4DDB]/20 transition-all duration-300"
-              >
-                <ExternalLink size={20} />
+              </MagneticButton>
+              <MagneticButton href={project.live} icon={ExternalLink}>
                 Live Demo
-              </motion.a>
+              </MagneticButton>
             </div>
           </motion.div>
         </div>
@@ -191,10 +208,11 @@ function ProjectCard3D({ project, index, isFeatured = false }) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1, type: 'spring', stiffness: 300, damping: 20 }}
+      transition={{ delay: index * 0.1, duration: 0.5, type: 'spring', stiffness: 300, damping: 20 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onMouseEnter={handleMouseEnter}
+      onClick={onClick}
       style={{
         transformStyle: 'preserve-3d',
         perspective: 1000
@@ -202,78 +220,58 @@ function ProjectCard3D({ project, index, isFeatured = false }) {
       animate={{
         rotateX: !isMobile ? rotateX : 0,
         rotateY: !isMobile ? rotateY : 0,
-        y: isHovered ? -10 : 0
+        scale: isHovered ? 1.02 : 1
       }}
-      className="glass p-4 md:p-6 rounded-2xl group cursor-pointer"
+      className="glass p-4 md:p-6 rounded-2xl cursor-pointer group relative overflow-hidden"
     >
-      <motion.div 
-        className="aspect-video rounded-xl bg-gradient-to-br from-[#CE4DDB]/20 to-black mb-4 flex items-center justify-center overflow-hidden relative"
-        animate={{ scale: isHovered ? 1.02 : 1 }}
-      >
-        <img 
-          src={project.image}
-          alt={project.name}
-          className="w-full h-full object-cover"
-          onError={(e) => {
-            console.error('Image failed to load:', project.image);
-            e.target.style.display = 'none';
-            e.target.parentElement.querySelector('.fallback-text-small').style.display = 'flex';
+      {/* Glare Effect */}
+      {isHovered && !isMobile && (
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          style={{
+            background: `linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%)`
           }}
         />
-        <div className="fallback-text-small absolute inset-0 flex items-center justify-center" style={{display: 'none'}}>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-gradient">{project.name}</div>
-          </div>
-        </div>
-        <motion.div 
-          className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
-          animate={{ opacity: isHovered ? 1 : 0 }}
-        />
-      </motion.div>
-      <motion.h4 
-        className="text-xl font-semibold mb-2 group-hover:text-[#A59ADB] transition-colors"
-        animate={{ x: isHovered ? 5 : 0 }}
-      >
-        {project.name}
-      </motion.h4>
-      <p className="text-gray-400 text-sm mb-4 line-clamp-2">
-        {project.description}
-      </p>
-      <div className="flex flex-wrap gap-2 mb-4">
-        {project.technologies.slice(0, 3).map((tech) => (
-          <motion.span
-            key={tech}
-            whileHover={{ scale: 1.1 }}
-            className="px-3 py-1 bg-[#CE4DDB]/20 rounded-full text-xs text-gray-300"
-          >
-            {tech}
-          </motion.span>
-        ))}
+      )}
+
+      {/* Badge */}
+      <div className="absolute top-4 right-4 bg-[#CE4DDB]/20 text-[#CE4DDB] px-3 py-1 rounded-full text-xs font-semibold">
+        Featured
       </div>
-      <motion.div 
-        className="flex gap-3"
-        animate={{ opacity: isHovered ? 1 : 0.7 }}
+
+      {/* Icon */}
+      <div className="w-16 h-16 bg-gradient-to-br from-[#CE4DDB] to-[#A59ADB] rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+        <Code2 className="w-8 h-8 text-white" />
+      </div>
+
+      {/* Content */}
+      <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#CE4DDB] transition-colors">
+        {project.name}
+      </h3>
+      <p className="text-gray-400 text-sm mb-4">{project.description}</p>
+
+      {/* Meta Info */}
+      <div className="flex items-center gap-4 text-xs text-gray-500">
+        <div className="flex items-center gap-1">
+          <Github className="w-3 h-3" />
+          <span>Code</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <ExternalLink className="w-3 h-3" />
+          <span>Live</span>
+        </div>
+      </div>
+
+      {/* Hover Indicator */}
+      <motion.div
+        className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+        initial={{ x: -10 }}
+        animate={{ x: isHovered ? 0 : -10 }}
       >
-        <motion.a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.2, color: '#A59ADB' }}
-          className="text-gray-400 transition-colors"
-          aria-label="View code"
-        >
-          <Github size={20} />
-        </motion.a>
-        <motion.a
-          href={project.live}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.2, color: '#A59ADB' }}
-          className="text-gray-400 transition-colors"
-          aria-label="View live"
-        >
-          <ExternalLink size={20} />
-        </motion.a>
+        <ArrowRight className="w-5 h-5 text-[#CE4DDB]" />
       </motion.div>
     </motion.div>
   );
@@ -283,7 +281,7 @@ export default function Projects() {
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 100]);
   const y2 = useTransform(scrollY, [0, 500], [0, -50]);
-  
+
   const featuredProjects = projectsData.filter(p => p.featured);
   const otherProjects = projectsData.filter(p => !p.featured);
 

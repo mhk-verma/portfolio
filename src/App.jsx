@@ -4,7 +4,7 @@ import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
-import Certificates from './components/Certificates';
+import Certifications from './components/Certifications';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -27,12 +27,12 @@ function LoadingScreen({ onComplete }) {
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-          className="w-16 h-16 border-4 border-[#8B0000] border-t-transparent rounded-full mx-auto mb-4"
+          className="w-16 h-16 border-4 border-[#CE4DDB] border-t-transparent rounded-full mx-auto mb-4"
         />
         <motion.p
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 1.5, repeat: Infinity }}
-          className="text-[#A52A2A] text-xl font-semibold"
+          className="text-[#CE4DDB] text-xl font-semibold"
         >
           Loading...
         </motion.p>
@@ -60,7 +60,7 @@ function App() {
         <Hero />
         <About />
         <Skills />
-        <Certificates />
+        <Certifications />
         <Projects />
         <Contact />
         <Footer />

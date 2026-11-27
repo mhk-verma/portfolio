@@ -1,4 +1,6 @@
 import resumeImage from '../assets/images/projects/resume.png';
+import callieAiImage from '../assets/images/projects/callie-ai-receptionist.png';
+import smartClassroomImage from '../assets/images/projects/smart-classroom-monitoring.png';
 import aiAirWritingImage from '../assets/images/projects/ai-air-writing.png';
 import fruitNinjaImage from '../assets/images/projects/fruit-ninja.png';
 import houseOfMehakImage from '../assets/images/projects/house-of-mehak.png';
@@ -17,6 +19,26 @@ export const projectsData = [
   },
   {
     id: 2,
+    name: "Callie AI Receptionist",
+    description: "An intelligent AI-powered receptionist system that handles customer inquiries, appointment scheduling, and provides automated support using advanced natural language processing.",
+    technologies: ["React", "Node.js", "AI/ML", "Render"],
+    github: "https://github.com/mhk-verma/callie-ai-receptionist",
+    live: "https://callie-ai-receptionist.onrender.com/",
+    featured: true,
+    image: callieAiImage
+  },
+  {
+    id: 3,
+    name: "Smart Classroom Monitoring System",
+    description: "An innovative classroom monitoring system that uses AI and real-time analytics to track student engagement, attendance, and classroom activities for enhanced learning outcomes.",
+    technologies: ["React", "Node.js", "AI/ML", "Render"],
+    github: "https://github.com/mhk-verma/smart-classroom-monitoring",
+    live: "https://smart-classroom-monitoring-system-drrn.onrender.com",
+    featured: true,
+    image: smartClassroomImage
+  },
+  {
+    id: 3,
     name: "AI Air Writing",
     description: "An innovative AI-powered writing application that enables users to create content through advanced air gesture recognition technology.",
     technologies: ["React", "JavaScript", "AI/ML", "Vite"],
@@ -26,7 +48,7 @@ export const projectsData = [
     image: aiAirWritingImage
   },
   {
-    id: 3,
+    id: 4,
     name: "Fruit Ninja",
     description: "A fun and interactive fruit slicing game built with TypeScript, featuring smooth animations and engaging gameplay mechanics.",
     technologies: ["TypeScript", "Canvas API", "Game Engine", "Vite"],
@@ -36,7 +58,7 @@ export const projectsData = [
     image: fruitNinjaImage
   },
   {
-    id: 4,
+    id: 5,
     name: "House of Mehak",
     description: "A modern restaurant website featuring elegant design, menu showcase, and online ordering capabilities.",
     technologies: ["Next.js", "React", "Tailwind CSS", "Vercel"],
@@ -46,7 +68,7 @@ export const projectsData = [
     image: houseOfMehakImage
   },
   {
-    id: 5,
+    id: 6,
     name: "Birthday Surprise",
     description: "A creative web application designed to celebrate special occasions with interactive features and personalized experiences.",
     technologies: ["React", "JavaScript", "CSS", "Vite"],

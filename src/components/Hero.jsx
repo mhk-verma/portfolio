@@ -3,6 +3,7 @@ import { ArrowRight, Github, Mail, Code2, Zap, Sparkles } from 'lucide-react';
 import { personalData } from '../data/personal';
 import { useState, useEffect } from 'react';
 import heroImage from '../assets/hero.png';
+import heroPortrait from '/images/hero-portrait.jpg';
 
 // Particle effect component
 function Particles() {
@@ -230,18 +231,20 @@ export default function Hero() {
                 Hello, I'm
               </p>
               <h1 className="text-7xl md:text-9xl font-bold mb-4">
-                <span className="text-gradient">Mahak</span>
+                <motion.span
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="text-gradient inline-block"
+                >
+                  Mahak
+                </motion.span>
                 <br />
-                <motion.span 
-                  className="text-white"
-                  animate={{ 
-                    textShadow: [
-                      '0 0 20px rgba(255,255,255,0.1)',
-                      '0 0 40px rgba(139,0,0,0.3)',
-                      '0 0 20px rgba(255,255,255,0.1)'
-                    ]
-                  }}
-                  transition={{ duration: 3, repeat: Infinity }}
+                <motion.span
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="text-white inline-block"
                 >
                   Verma
                 </motion.span>
@@ -255,10 +258,14 @@ export default function Hero() {
               className="flex items-center gap-3"
             >
               <Code2 className="text-[#A59ADB] animate-pulse" size={24} />
-              <TypingAnimation 
-                text={personalData.title}
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
                 className="text-2xl md:text-4xl text-gray-300 font-light"
-              />
+              >
+                Frontend & Full Stack Developer
+              </motion.span>
             </motion.div>
 
             <motion.p
@@ -324,125 +331,99 @@ export default function Hero() {
               className="flex gap-8 pt-4"
             >
               <div className="text-center">
-                <motion.div 
+                <motion.div
                   className="text-3xl font-bold text-gradient"
                   animate={{ scale: [1, 1.1, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  6+
+                  7+
                 </motion.div>
-                <div className="text-gray-400 text-sm">Projects</div>
+                <div className="text-gray-400 text-sm">Featured Projects</div>
               </div>
               <div className="text-center">
-                <motion.div 
+                <motion.div
                   className="text-3xl font-bold text-gradient"
                   animate={{ scale: [1, 1.1, 1] }}
                   transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
                 >
-                  3+
+                  20+
                 </motion.div>
-                <div className="text-gray-400 text-sm">Years Exp</div>
+                <div className="text-gray-400 text-sm">Technologies</div>
               </div>
               <div className="text-center">
-                <motion.div 
+                <motion.div
                   className="text-3xl font-bold text-gradient"
                   animate={{ scale: [1, 1.1, 1] }}
                   transition={{ duration: 2, repeat: Infinity, delay: 1 }}
                 >
-                  100%
+                  6
                 </motion.div>
-                <div className="text-gray-400 text-sm">Dedication</div>
+                <div className="text-gray-400 text-sm">Certifications</div>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* Right side - Enhanced Portrait with 3D effect */}
+          {/* Right side - Enhanced Portrait with clean rounded container */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.3 }}
             className="relative flex justify-center lg:justify-end"
           >
-            <TiltCard className="relative">
-              {/* Enhanced glow effect */}
+            <motion.div
+              animate={{ y: [-6, 6] }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="relative"
+            >
+              {/* Purple outer glow */}
               <motion.div
                 animate={{
                   boxShadow: [
-                    '0 0 60px rgba(139, 0, 0, 0.4)',
-                    '0 0 120px rgba(139, 0, 0, 0.6)',
-                    '0 0 60px rgba(139, 0, 0, 0.4)',
-                  ],
-                  rotate: [0, 5, -5, 0]
+                    '0 0 40px rgba(206, 77, 219, 0.3)',
+                    '0 0 80px rgba(206, 77, 219, 0.5)',
+                    '0 0 40px rgba(206, 77, 219, 0.3)',
+                  ]
                 }}
                 transition={{
-                  duration: 4,
+                  duration: 3,
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
-                className="absolute inset-0 rounded-full bg-gradient-to-br from-[#CE4DDB]/40 to-transparent blur-3xl"
+                className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#CE4DDB]/20 to-transparent blur-2xl"
               />
 
-              {/* Portrait container with enhanced styling */}
-              <div className="relative w-80 h-96 md:w-96 md:h-[500px] flex items-center justify-center">
-                <motion.div
-                  animate={{
-                    rotate: [0, 2, -2, 0]
-                  }}
-                  transition={{
-                    duration: 6,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                  className="relative"
-                >
-                  <img 
-                    src={heroImage} 
-                    alt="Mahak Verma" 
-                    className="w-full h-full object-contain relative z-10"
-                    style={{ maxWidth: '250px', height: 'auto' }}
-                  />
-                  
-                  {/* Animated border ring */}
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-0 border-2 border-[#CE4DDB]/30 rounded-full"
-                    style={{ padding: '10px' }}
-                  />
-                </motion.div>
+              {/* Portrait container */}
+              <div className="relative w-80 h-96 md:w-96 md:h-[500px] rounded-2xl border-2 border-purple-500/30 backdrop-blur-md overflow-hidden bg-black/20">
+                <img
+                  src={heroPortrait}
+                  alt="Mahak Verma"
+                  className="w-full h-full object-cover"
+                />
               </div>
 
-              {/* Enhanced decorative elements */}
-              <motion.div
-                animate={{ rotate: 360, scale: [1, 1.2, 1] }}
-                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                className="absolute -top-8 -right-8 w-32 h-32 border border-[#CE4DDB]/40 rounded-full"
-              />
-              <motion.div
-                animate={{ rotate: -360, scale: [1.2, 1, 1.2] }}
-                transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-                className="absolute -bottom-8 -left-8 w-40 h-40 border border-[#A59ADB]/30 rounded-full"
-              />
-              
               {/* Floating badges */}
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity }}
-                className="absolute top-0 right-0 glass px-4 py-2 rounded-full text-sm"
+                className="absolute top-4 right-4 glass px-4 py-2 rounded-full text-sm border border-purple-500/30"
               >
                 <Zap size={16} className="inline mr-2 text-[#A59ADB]" />
                 <span className="text-gray-300">Available</span>
               </motion.div>
-              
+
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-                className="absolute bottom-0 left-0 glass px-4 py-2 rounded-full text-sm"
+                className="absolute bottom-4 left-4 glass px-4 py-2 rounded-full text-sm border border-purple-500/30"
               >
                 <Sparkles size={16} className="inline mr-2 text-[#A59ADB]" />
                 <span className="text-gray-300">Creative</span>
               </motion.div>
-            </TiltCard>
+            </motion.div>
           </motion.div>
         </div>
 

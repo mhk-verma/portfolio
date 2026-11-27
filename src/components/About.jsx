@@ -1,18 +1,18 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { personalData } from '../data/personal';
 import { User, MapPin, Mail, Calendar, Briefcase, Zap, Code2, Sparkles, ArrowRight, Target, Rocket } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
-// Timeline component
+// Timeline component with scroll-linked progress
 function TimelineItem({ year, title, description, index, isLeft }) {
   const [isHovered, setIsHovered] = useState(false);
-  
+
   return (
     <motion.div
-      initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.2 }}
+      initial={{ opacity: 0, x: isLeft ? -50 : 50, y: 30 }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ delay: index * 0.2, duration: 0.6 }}
       className={`flex items-center ${isLeft ? 'flex-row' : 'flex-row-reverse'} mb-8`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -24,11 +24,13 @@ function TimelineItem({ year, title, description, index, isLeft }) {
         <motion.div
           className="glass p-6 rounded-2xl relative"
           animate={{
-            boxShadow: isHovered ? '0 10px 40px rgba(139,0,0,0.3)' : 'none'
+            boxShadow: isHovered ? '0 10px 40px rgba(206, 77, 219, 0.3)' : 'none',
+            borderColor: isHovered ? 'rgba(206, 77, 219, 0.5)' : 'rgba(206, 77, 219, 0.1)'
           }}
+          style={{ borderWidth: '1px', borderStyle: 'solid' }}
         >
           <motion.div
-            className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#CE4DDB] rounded-full text-sm font-bold"
+            className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-[#CE4DDB] to-[#A59ADB] rounded-full text-sm font-bold text-white"
             animate={{ scale: isHovered ? 1.1 : 1 }}
           >
             {year}
@@ -37,12 +39,12 @@ function TimelineItem({ year, title, description, index, isLeft }) {
           <p className="text-gray-400 text-sm">{description}</p>
         </motion.div>
       </motion.div>
-      
+
       <motion.div
         className="w-2/12 flex justify-center"
         animate={{ scale: isHovered ? 1.2 : 1 }}
       >
-        <div className="w-4 h-4 bg-[#A59ADB] rounded-full relative">
+        <div className="w-4 h-4 bg-[#A59ADB] rounded-full relative z-10">
           <motion.div
             className="absolute inset-0 bg-[#A59ADB] rounded-full"
             animate={{ scale: [1, 1.5, 1] }}
@@ -50,7 +52,7 @@ function TimelineItem({ year, title, description, index, isLeft }) {
           />
         </div>
       </motion.div>
-      
+
       <div className="w-5/12" />
     </motion.div>
   );
@@ -319,7 +321,7 @@ export default function About() {
             <div className="relative">
               {/* Timeline line */}
               <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#CE4DDB] to-[#A59ADB] -translate-x-1/2" />
-              
+
               {timeline.map((item, index) => (
                 <TimelineItem
                   key={item.year}
