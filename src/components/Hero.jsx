@@ -3,7 +3,7 @@ import { ArrowRight, Github, Mail, Code2, Zap, Sparkles } from 'lucide-react';
 import { personalData } from '../data/personal';
 import { useState, useEffect } from 'react';
 import heroImage from '../assets/hero.png';
-import heroPortrait from '/images/hero-portrait.jpg';
+import heroPortrait from '../assets/hero-portrait.jpg';
 
 // Particle effect component
 function Particles() {

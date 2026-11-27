@@ -1,3 +1,10 @@
+import aiPython from '../assets/certificates/Student-Learning-Portal-cer.pdf';
+import gitCert from '../assets/certificates/Git-Certificate.pdf';
+import htmlCert from '../assets/certificates/HTML-cer.jpeg';
+import redHatCert from '../assets/certificates/RedHat-cer.pdf';
+import webDevCert from '../assets/certificates/cer1.jpg';
+import advancedProg from '../assets/certificates/cer2.pdf';
+
 export const certificationsData = [
   {
     id: 1,
@@ -6,7 +13,7 @@ export const certificationsData = [
     credentialId: "AI-PYTHON-2024-001",
     issueDate: "2024-07-15",
     verifyUrl: "https://www.python.org/",
-    image: "/images/certificates/Student Learning Portal cer.pdf",
+    image: aiPython,
     fileType: "pdf",
     badge: "AI & Machine Learning"
   },
@@ -17,7 +24,7 @@ export const certificationsData = [
     credentialId: "GIT-2024-001",
     issueDate: "2024-01-15",
     verifyUrl: "https://git-scm.com/",
-    image: "/images/certificates/Git-Certificate.pdf",
+    image: gitCert,
     fileType: "pdf",
     badge: "Version Control"
   },
@@ -28,7 +35,7 @@ export const certificationsData = [
     credentialId: "HTML-2024-002",
     issueDate: "2024-02-20",
     verifyUrl: "https://www.w3.org/",
-    image: "/images/certificates/HTML-cer.jpeg",
+    image: htmlCert,
     fileType: "image",
     badge: "Web Development"
   },
@@ -39,7 +46,7 @@ export const certificationsData = [
     credentialId: "RHCE-2024-003",
     issueDate: "2024-03-10",
     verifyUrl: "https://www.redhat.com/",
-    image: "/images/certificates/RedHat-cer.pdf",
+    image: redHatCert,
     fileType: "pdf",
     badge: "Linux Administration"
   },
@@ -50,7 +57,7 @@ export const certificationsData = [
     credentialId: "WD-2024-005",
     issueDate: "2024-05-15",
     verifyUrl: "https://www.codeacademy.com/",
-    image: "/images/certificates/cer1.jpg",
+    image: webDevCert,
     fileType: "image",
     badge: "Full Stack"
   },
@@ -61,7 +68,7 @@ export const certificationsData = [
     credentialId: "AP-2024-006",
     issueDate: "2024-06-20",
     verifyUrl: "https://www.techskills.com/",
-    image: "/images/certificates/cer2.pdf",
+    image: advancedProg,
     fileType: "pdf",
     badge: "Programming"
   }
