@@ -63,7 +63,7 @@ export const projectsData = [
     description: "A modern restaurant website featuring elegant design, menu showcase, and online ordering capabilities.",
     technologies: ["Next.js", "React", "Tailwind CSS", "Vercel"],
     github: "https://github.com/mhk-verma/house-of-mehak",
-    live: "https://house-of-mehak-mhk9.vercel.app",
+    live: "",
     featured: true,
     image: houseOfMehakImage
   },

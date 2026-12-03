@@ -192,9 +192,11 @@ function ProjectCard3D({ project, index, isFeatured = false }) {
               <MagneticButton href={project.github} icon={Github}>
                 Code
               </MagneticButton>
-              <MagneticButton href={project.live} icon={ExternalLink}>
-                Live Demo
-              </MagneticButton>
+              {project.live && (
+                <MagneticButton href={project.live} icon={ExternalLink}>
+                  Live Demo
+                </MagneticButton>
+              )}
             </div>
           </motion.div>
         </div>
